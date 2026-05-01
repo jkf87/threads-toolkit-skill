@@ -22,7 +22,7 @@ ssl._create_default_https_context = ssl._create_unverified_context
 DEFAULT_ENV = Path('/Users/conanssam-m4/Downloads/thread-api/.env')
 DEFAULT_API_BASE = 'https://graph.threads.net/v1.0'
 DEFAULT_QUARTZ_REPO = Path('/Users/conanssam-m4/quartz')
-DEFAULT_QUARTZ_BASE_URL = 'https://raw.githubusercontent.com/jkf87/jkf87.github.io/main/content'
+DEFAULT_QUARTZ_BASE_URL = 'https://raw.githubusercontent.com/jkf87/jkf87.github.io/main'
 CATBOX_UPLOAD_URL = 'https://catbox.moe/user/api.php'
 MEDIA_URI_ERROR_SUBCODE = 2207052
 
@@ -189,7 +189,7 @@ def git_remote_owner_repo(repo: Path) -> tuple[str, str] | None:
     if result.returncode != 0:
         return None
     remote = result.stdout.strip()
-    match = re.search(r'github\.com[:/]([^/]+)/([^/.]+)(?:\.git)?$', remote)
+    match = re.search(r'github\.com[:/]([^/]+)/(.+?)(?:\.git)?/?$', remote)
     if not match:
         return None
     return match.group(1), match.group(2)

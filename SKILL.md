@@ -30,16 +30,30 @@ Rules:
 
 If the first post needs an image:
 
-- pass `--image-url`
-- if the source host may be rejected by Threads, pass `--rehost-image`
-- if the source host is rejected anyway, the script retries by rehosting to catbox
+- Prefer `--blog-url <article-url>` so the script extracts the first Quartz body image, falling back to OG/Twitter image.
+- If using a generated/local image, pass `--image-url /path/to/image.png` plus `--blog-url` or `--quartz-slug`; the script copies it into `/Users/conanssam-m4/quartz/content/images/<slug>/`, commits/pushes it, and uses the GitHub raw URL.
+- The script waits for the Threads image media container to reach `status=FINISHED` before publishing, avoiding `4279009 media not found`.
+- `--rehost-image` still exists for legacy Catbox fallback, but Catbox is unreliable on this setup; avoid it unless explicitly testing.
 
 Command pattern:
 
 ```bash
 python3 <skill-dir>/scripts/post_threads.py \
   --env /Users/conanssam-m4/Downloads/thread-api/.env \
-  --image-url "https://example.com/image.png" \
+  --blog-url "https://jkf87.github.io/article-slug" \
+  --post "첫 번째 글" \
+  --post "두 번째 글" \
+  --post "세 번째 글"
+```
+
+Generated/local image pattern:
+
+```bash
+python3 <skill-dir>/scripts/post_threads.py \
+  --env /Users/conanssam-m4/Downloads/thread-api/.env \
+  --blog-url "https://jkf87.github.io/article-slug" \
+  --image-url "/path/to/generated-image.png" \
+  --quartz-filename "threads-hero.png" \
   --post "첫 번째 글" \
   --post "두 번째 글" \
   --post "세 번째 글"
